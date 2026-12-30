@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Mint Firewall
+GenericName=Firewall
+Comment=Firewall-Regeln, Portnutzung und Netzwerkisolation verwalten
+Exec=mint-firewall
+Icon=mint-firewall
+Terminal=false
+StartupNotify=true
+Categories=System;Security;GTK;
+Keywords=UFW;iptables;Netzwerk;Ports;Isolation;Firewall;

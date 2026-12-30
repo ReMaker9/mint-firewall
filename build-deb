@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+umask 022
+stage=$(mktemp -d)
+trap 'rm -rf -- "$stage"' EXIT
+base="$stage/usr/lib/mint-firewall"
+share="$stage/usr/share"
+doc="$share/doc/mint-firewall"
+mkdir -p "$stage/DEBIAN" "$base/packaging" "$stage/usr/bin" "$doc" dist
+version=$(./mint-firewall --version | awk '{ print $3 }')-1
+install -m755 mint-firewall "$base"
+install -m644 application.py rules.py backend.py client.py programs.py isolation.py monitoring.py activity.py widgets.py style.css "$base"
+ln -s ../lib/mint-firewall/mint-firewall "$stage/usr/bin/mint-firewall"
+install -Dm644 packaging/mint-firewall.desktop "$share/applications/mint-firewall.desktop"
+install -Dm644 packaging/mint-firewall.svg "$share/icons/hicolor/scalable/apps/mint-firewall.svg"
+ln -s ../../../share/icons/hicolor/scalable/apps/mint-firewall.svg "$base/packaging/mint-firewall.svg"
+install -m644 README.md "$doc/README.md"
+install -m644 packaging/copyright "$doc/copyright"
+size=$(du -sk "$stage/usr" | cut -f1)
+cat > "$stage/DEBIAN/control" <<EOF
+Package: mint-firewall
+Version: $version
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: ReMaker9 <17544107+ReMaker9@users.noreply.github.com>
+Installed-Size: $size
+Depends: python3 (>= 3.10), python3-psutil, python3-gi, python3-gi-cairo, python3-cairo, gir1.2-gtk-4.0, libgtk-4-1 (>= 4.8), systemd (>= 255), dbus-daemon, iproute2, iptables, ufw (>= 0.36.2), pkexec, adwaita-icon-theme
+Description: GTK 4 firewall manager for Linux Mint
+ Manage UFW port rules and outgoing cgroup rules, view socket history
+ and launch individual programs with a private network namespace.
+EOF
+chmod 755 "$stage"
+dpkg-deb --root-owner-group --build "$stage" "dist/mint-firewall_${version}_all.deb"

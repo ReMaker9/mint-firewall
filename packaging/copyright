@@ -1,0 +1,5 @@
+Mint Firewall · ReMaker9
+Die Anwendung verwendet systemweit installierte Komponenten von GTK, GLib,
+PyGObject, pycairo, psutil, systemd, D-Bus, PolicyKit, iproute2, iptables und
+UFW. Deren Lizenzhinweise liegen unter /usr/share/doc/<Paket>/copyright.
+Das Paket enthält keine Kopien dieser Bibliotheken oder der Mint-Y-Symbole.

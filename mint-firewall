@@ -1,0 +1,15 @@
+#!/usr/bin/python3 -I
+import os
+import sys
+from pathlib import Path
+
+if sys.argv[1:] == ["--version"]:
+    print("Mint Firewall 1.0.3")
+    sys.exit(0)
+if os.geteuid() == 0:
+    sys.exit("Bitte ohne sudo starten und die Verwaltung im Fenster entsperren.")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from application import Application
+
+ports = sys.argv[1:] == ["--portnutzung"]
+sys.exit(Application(open_ports=ports).run(sys.argv[:1] if ports else sys.argv))

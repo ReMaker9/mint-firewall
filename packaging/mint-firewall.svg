@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Mint Firewall</title>
+  <defs>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#215b54"/>
+      <stop offset="1" stop-color="#09252d"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#c1ffe4"/>
+      <stop offset=".38" stop-color="#6bf4b5"/>
+      <stop offset=".8" stop-color="#20c59f"/>
+      <stop offset="1" stop-color="#0c947e"/>
+    </linearGradient>
+    <linearGradient id="face" x1=".28" y1="0" x2=".72" y2="1">
+      <stop stop-color="#254857"/>
+      <stop offset=".52" stop-color="#11313e"/>
+      <stop offset="1" stop-color="#0a1a2a"/>
+    </linearGradient>
+    <linearGradient id="fire" x1=".35" y1=".05" x2=".7" y2="1">
+      <stop stop-color="#d5ffbc"/>
+      <stop offset=".42" stop-color="#64ffb9"/>
+      <stop offset="1" stop-color="#0ac9a5"/>
+    </linearGradient>
+    <linearGradient id="core" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#c6ffdd"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#edge)" d="M58 4Q64 1 70 4Q92 14 111 16Q120 17 120 26V50C120 85 100 110 69 125Q64 128 59 125C28 110 8 85 8 50V26Q8 17 17 16Q36 14 58 4Z"/>
+  <path fill="url(#rim)" d="M60 6Q64 4 68 6Q90 16 111 18Q118 19 118 26V47C118 81 99 105 68 120Q64 122 60 120C29 105 10 81 10 47V26Q10 19 17 18Q38 16 60 6Z"/>
+  <path fill="#fff" opacity=".55" d="M10 29V26Q10 19 17 18Q38 16 60 6Q64 4 68 6Q90 16 111 18Q118 19 118 26V29Q118 22 111 21Q90 19 68 9Q64 7 60 9Q38 19 17 21Q10 22 10 29Z"/>
+  <path fill="url(#face)" stroke="#11665f" stroke-width="2" d="M64 16Q84 25 108 28V47C108 75 94 95 64 111C34 95 20 75 20 47V28Q44 25 64 16Z"/>
+  <path fill="#79ffca" opacity=".07" d="M64 17Q44 26 21 29V47Q21 60 25 70L64 57Z"/>
+  <path fill="url(#fire)" d="M64 97C46 97 34 85 34 70C34 60 39 52 47 45Q45 57 53 60C49 43 65 38 60 24C75 30 85 44 79 60Q86 57 88 49C103 70 91 97 64 97Z"/>
+  <path fill="url(#core)" d="M64 97C56 97 50 91 50 83C50 73 64 68 65 55C68 65 80 73 78 84Q76 97 64 97Z"/>
+</svg>
